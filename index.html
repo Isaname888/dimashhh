@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ақылды Web Практика</title>
+
+<!-- Шрифт -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Montserrat',sans-serif;
+}
+
+body{
+background: linear-gradient(135deg,#0f172a,#1e293b,#0f172a);
+color:white;
+overflow-x:hidden;
+}
+
+/* АНИМАЦИЯ ФОНА */
+.bg{
+position:fixed;
+width:100%;
+height:100%;
+z-index:-1;
+overflow:hidden;
+}
+
+.circle{
+position:absolute;
+width:200px;
+height:200px;
+background:rgba(0,255,200,0.15);
+border-radius:50%;
+animation:move 12s infinite ease-in-out;
+}
+
+.circle:nth-child(2){
+left:70%;
+top:20%;
+animation-delay:2s;
+}
+.circle:nth-child(3){
+left:30%;
+top:70%;
+animation-delay:4s;
+}
+
+@keyframes move{
+0%{transform:translateY(0) translateX(0);}
+50%{transform:translateY(100px) translateX(50px);}
+100%{transform:translateY(0) translateX(0);}
+}
+
+/* HEADER */
+header{
+padding:30px;
+text-align:center;
+}
+
+header h1{
+font-size:40px;
+background: linear-gradient(90deg,#00ffd5,#00aaff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:fadeIn 2s ease;
+}
+
+header p{
+opacity:0.8;
+margin-top:10px;
+}
+
+/* КАРТОЧКИ */
+.container{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+margin-top:50px;
+gap:20px;
+padding:20px;
+}
+
+.card{
+width:280px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(10px);
+border:1px solid rgba(255,255,255,0.1);
+border-radius:20px;
+padding:20px;
+transition:0.4s;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+.card:hover{
+transform:translateY(-10px) scale(1.05);
+background:rgba(0,255,200,0.1);
+}
+
+.card h2{
+margin-bottom:10px;
+color:#00ffd5;
+}
+
+.card p{
+font-size:14px;
+opacity:0.8;
+}
+
+/* КНОПКА */
+button{
+margin-top:15px;
+padding:10px 20px;
+border:none;
+border-radius:10px;
+background:linear-gradient(90deg,#00ffd5,#00aaff);
+color:black;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* FOOTER */
+footer{
+text-align:center;
+padding:30px;
+opacity:0.6;
+margin-top:50px;
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(-20px);}
+to{opacity:1;transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg">
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+</div>
+
+<header>
+<h1>Ақылды Web Практика</h1>
+<p>HTML • CSS • JavaScript бойынша әдемі оқу жобасы</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>📘 Тапсырма 1</h2>
+<p>HTML құрылымын түсіну және негізгі тегтерді қолдану.</p>
+<button onclick="show('HTML үйрену басталды!')">Ашу</button>
+</div>
+
+<div class="card">
+<h2>🎨 Тапсырма 2</h2>
+<p>CSS арқылы әдемі дизайн және анимация жасау.</p>
+<button onclick="show('CSS дизайн іске қосылды!')">Ашу</button>
+</div>
+
+<div class="card">
+<h2>⚡ Тапсырма 3</h2>
+<p>JavaScript арқылы интерактив элементтер жасау.</p>
+<button onclick="show('JavaScript жұмыс істейді!')">Ашу</button>
+</div>
+
+</div>
+
+<footer>
+© 2026 Ақылды оқу платформасы | Дизайн практика
+</footer>
+
+<script>
+function show(text){
+alert(text);
+}
+</script>
+
+</body>
+</html>
